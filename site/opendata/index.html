@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neurobucano Open Data · Edição 01 · Análise de dados neuronais públicos</title>
+<meta name="description" content="Oficina prática em Python com dados abertos de grandes populações de neurônios, registrados com Neuropixels. 18 de dezembro de 2026, das 8h30 às 17h, no CIn-UFPE. 20 vagas presenciais e 10 online.">
+<meta property="og:title" content="Neurobucano Open Data · Edição 01">
+<meta property="og:description" content="Análise de dados neuronais públicos: oficina prática em Python, 18/12, CIn-UFPE.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#491468">
+<link rel="icon" href="img/neurobucano_pata.png">
+<style>
+@font-face { font-family: Grotesk; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: PlexMono; src: url("fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+
+:root {
+  --papel: #f3f1f6;
+  --tinta: #1f1430;
+  --ciano-escuro: #0097a0;
+  --ciano: #00ced5;
+  --roxo: #491468;
+  --lilas: #7a3fb0;
+  --linha: #d9d2e3;
+  --largura: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 18px/1.55 Grotesk, "Segoe UI", Arial, sans-serif; }
+a { color: inherit; }
+img, svg { max-width: 100%; height: auto; display: block; }
+.mono { font-family: PlexMono, ui-monospace, "SFMono-Regular", Menlo, monospace; font-weight: 500; }
+.wrap { width: min(var(--largura), 100% - 48px); margin-inline: auto; }
+section[id] { scroll-margin-top: 84px; }
+
+/* topo */
+.topo { position: sticky; top: 0; z-index: 10; background: var(--papel); border-bottom: 1px solid var(--linha); }
+.topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.marca img { height: 44px; width: auto; }
+.marca .nome { font-weight: 700; font-size: 21px; letter-spacing: 1px; line-height: 1; }
+.marca .linha { font-size: 12.5px; letter-spacing: 4.5px; color: var(--ciano-escuro); margin-top: 4px; line-height: 1; }
+.topo nav { display: flex; gap: 26px; font-size: 16px; }
+.topo nav a { text-decoration: none; }
+.topo nav a:hover { color: var(--ciano-escuro); }
+.topo .botao-topo { padding: 9px 18px; border-radius: 999px; background: var(--roxo); color: #fff; font-weight: 600; }
+.topo .botao-topo:hover { color: var(--ciano); }
+
+/* abertura */
+.abertura .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: center;
+  padding: 56px 0 24px; }
+.selo { display: inline-block; background: var(--tinta); color: var(--papel); padding: 4px 10px; font-size: 15px; letter-spacing: .5px; }
+h1 { font-weight: 700; font-size: clamp(42px, 5.3vw, 72px); line-height: .96; letter-spacing: -2px; margin: 22px 0 18px; }
+h1 .destaque { color: var(--ciano-escuro); }
+.sub { font-size: clamp(19px, 2vw, 23px); line-height: 1.42; font-weight: 500; margin: 0 0 22px; max-width: 34em; }
+.dados { list-style: none; padding: 0; margin: 0 0 30px; font-size: 17px; line-height: 1.75; }
+.botao { display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 999px; background: var(--roxo);
+  color: #fff; text-decoration: none; font-weight: 600; font-size: 18px; transition: transform .15s, background .15s; }
+.botao:hover { background: #5c1a84; transform: translateY(-1px); }
+.botao .seta { color: var(--ciano); }
+.arte { margin-right: max(-24px, calc((100vw - var(--largura)) / -2)); }
+.credito { font-size: 12.5px; opacity: .65; margin-top: 4px; text-align: right; }
+
+/* seções */
+.secao { padding: 64px 0; }
+.secao + .secao { border-top: 1px solid var(--linha); }
+.rotulo { font-size: 14px; letter-spacing: 3px; color: var(--ciano-escuro); text-transform: uppercase; margin: 0 0 10px; }
+h2 { font-weight: 700; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; letter-spacing: -1px; margin: 0 0 22px; }
+.texto { max-width: 44em; font-size: 19px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 8px; }
+.card { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 28px 30px; }
+.card h3 { margin: 0 0 14px; font-size: 22px; display: flex; align-items: baseline; gap: 10px; }
+.card h3 .mono { font-size: 14px; color: var(--lilas); letter-spacing: 1px; }
+.card ul, .card ol { margin: 0; padding-left: 1.2em; }
+.card li { margin: 6px 0; }
+.card li::marker { color: var(--ciano-escuro); font-weight: 700; }
+.grade { width: 100%; border-collapse: collapse; font-size: 17px; }
+.grade td { padding: 9px 0; border-top: 1px solid var(--linha); vertical-align: top; line-height: 1.4; }
+.grade tr:first-child td { border-top: 0; }
+.grade td.mono { width: 66px; color: var(--ciano-escuro); font-size: 15px; padding-top: 11px; }
+.grade em { display: block; font-style: normal; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--lilas); }
+.grade .pausa td { color: #7c7290; }
+.nota { font-size: 15px; opacity: .75; margin: 14px 0 0; }
+
+.info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: stretch; }
+.info dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 14px 22px; align-content: start; }
+.info dt { font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--lilas); padding-top: 3px; }
+.info dd { margin: 0; font-size: 19px; }
+.mapa { border-radius: 14px; overflow: hidden; border: 1px solid var(--linha); min-height: 300px; background: #e9e5ef; }
+.mapa iframe { width: 100%; height: 100%; min-height: 300px; border: 0; display: block; }
+
+.chamada { background: var(--roxo); color: #fff; border-radius: 18px; padding: 40px 44px; display: flex; gap: 28px;
+  align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.chamada h2 { margin: 0 0 6px; }
+.chamada p { margin: 0; opacity: .9; max-width: 36em; }
+.chamada .botao { background: var(--ciano); color: var(--tinta); }
+.chamada .botao .seta { color: var(--tinta); }
+.chamada .botao:hover { background: #3fe0e5; }
+
+.material { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.material a { text-decoration: none; display: flex; flex-direction: column; gap: 10px; }
+.material .miniatura { aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; border: 1px solid var(--linha); background: #fff;
+  display: flex; align-items: center; justify-content: center; }
+.material .miniatura img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.material .miniatura.pdf { font-size: 15px; color: var(--lilas); flex-direction: column; gap: 6px; }
+.material .miniatura.pdf b { font: 700 46px Grotesk, sans-serif; color: var(--tinta); }
+.material span { font-size: 15px; line-height: 1.35; }
+.material span small { display: block; opacity: .65; }
+
+.familia { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; align-items: center; }
+.edicoes { display: grid; gap: 12px; }
+.edicoes a { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 20px; border: 1px solid var(--linha);
+  border-radius: 12px; background: #fff; text-decoration: none; }
+.edicoes a:hover { border-color: var(--ciano-escuro); }
+.edicoes b { font-size: 19px; }
+.edicoes .mono { font-size: 14px; color: var(--lilas); }
+
+/* rodapé */
+.cidade { margin-top: 24px; }
+.cidade .wrap { display: flex; justify-content: flex-end; }
+.cidade img { width: min(640px, 72%); margin-bottom: -1px; }
+.rodape { background: var(--roxo); color: #fff; padding: 30px 0 34px; border-top: 4px solid var(--tinta); }
+.rodape .wrap { display: flex; flex-wrap: wrap; gap: 22px 40px; align-items: center; justify-content: space-between; }
+.rodape .realizacao { font-size: 15px; letter-spacing: .5px; color: var(--ciano); }
+.logos { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+.logos img { height: 36px; width: auto; }
+.logos img.ufpe { height: 54px; }
+.rodape .credito { text-align: left; width: 100%; color: #e9dcf5; opacity: .75; }
+
+@media (max-width: 900px) {
+  .topo nav a:not(.botao-topo) { display: none; }
+  .abertura .wrap { grid-template-columns: 1fr; padding-top: 32px; }
+  .arte { margin: 0 -12px; order: -1; }
+  .credito { text-align: left; }
+  .cards, .info, .familia { grid-template-columns: 1fr; }
+  .material { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chamada { padding: 30px 26px; }
+}
+@media (max-width: 480px) {
+  body { font-size: 17px; }
+  .marca .nome { font-size: 18px; }
+  .marca img { height: 38px; }
+  .topo .botao-topo { padding: 8px 14px; font-size: 15px; }
+  .info dl { grid-template-columns: 1fr; gap: 2px; }
+  .info dd { margin-bottom: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#" aria-label="Neurobucano Open Data, início">
+      <img src="img/neurobucano_pata.png" alt="">
+      <div><div class="nome">NEUROBUCANO</div><div class="linha mono">OPEN DATA</div></div>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#programacao">Programação</a>
+      <a href="#informacoes">Informações</a>
+      <a class="botao-topo" href="https://docs.google.com/forms/d/e/1FAIpQLSdG_UvTVzR3BB7X8y1z6qnZnUq_HTLkPeFt97e__t0_LV1BCw/viewform" target="_blank" rel="noopener">Inscreva-se</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="abertura">
+  <div class="wrap">
+    <div>
+      <span class="selo mono">EDIÇÃO 01 · EXTENSÃO UFPE</span>
+      <h1><span class="destaque">Análise</span> de dados neuronais públicos</h1>
+      <p class="sub">Oficina prática em Python com dados abertos da atividade de grandes populações de neurônios, registrada com Neuropixels</p>
+      <ul class="dados mono">
+        <li>18.12.2026 · 08:30–17:00</li>
+        <li>GRAD 2 · CIn UFPE</li>
+        <li>20 presenciais + 10 online</li>
+      </ul>
+      <a class="botao" href="https://docs.google.com/forms/d/e/1FAIpQLSdG_UvTVzR3BB7X8y1z6qnZnUq_HTLkPeFt97e__t0_LV1BCw/viewform" target="_blank" rel="noopener">Inscreva-se <span class="seta">→</span></a>
+    </div>
+    <figure class="arte" style="margin-block:0">
+      <img src="img/arte-c.webp" width="1080" height="770" fetchpriority="high" alt="Morfologias reais de neurônios de V1 de camundongo, uma sonda Neuropixels e um raster populacional; três linhas tracejadas ligam três neurônios às suas linhas no raster.">
+      <figcaption class="credito mono">Morfologias reais de V1 de camundongo (Allen Cell Types, via NeuroMorpho.org).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="secao" id="sobre">
+  <div class="wrap">
+    <p class="rotulo mono">Sobre a oficina</p>
+    <h2>Um dia de imersão em dados abertos</h2>
+    <p class="texto">A oficina é um dia de imersão na análise de dados eletrofisiológicos abertos do Allen Institute: registros simultâneos de populações neuronais em camundongos, obtidos com sondas Neuropixels durante uma tarefa visual com recompensa. As atividades são práticas, em Python, no Google Colab.</p>
+    <p class="texto">É aberta a estudantes de graduação e de pós-graduação e a pesquisadores.</p>
+  </div>
+</section>
+
+<section class="secao" id="programacao">
+  <div class="wrap">
+    <p class="rotulo mono">Programação</p>
+    <h2>Palestras e cadernos de manhã, projetos à tarde</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Manhã <span class="mono">FUNDAMENTOS</span></h3>
+        <table class="grade">
+          <tr><td class="mono">08h30</td><td>Configuração dos acessos ao Google Colab</td></tr>
+          <tr><td class="mono">09h00</td><td><em>Palestra</em> Sistema nervoso, grandes regiões encefálicas e o córtex visual</td></tr>
+          <tr><td class="mono">09h30</td><td><em>Palestra</em> O neurônio e o potencial de ação</td></tr>
+          <tr><td class="mono">10h00</td><td><em>Palestra</em> História do registro de grandes populações de neurônios e a tecnologia Neuropixels</td></tr>
+          <tr class="pausa"><td class="mono">10h30</td><td>Intervalo</td></tr>
+          <tr><td class="mono">10h40</td><td><em>Palestra</em> O protocolo do experimento que gerou o conjunto de dados, apresentado pelas perguntas de dois projetos de pesquisa do grupo</td></tr>
+          <tr><td class="mono">11h00</td><td><em>Caderno Colab</em> Sessões de registro do conjunto de dados: genótipos, sexo dos animais e número de neurônios</td></tr>
+          <tr><td class="mono">11h30</td><td><em>Caderno Colab</em> Populações locais e distribuição anatômica dos neurônios</td></tr>
+          <tr class="pausa"><td class="mono">12h00</td><td>Almoço</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Tarde <span class="mono">PROJETOS PRÁTICOS</span></h3>
+        <table class="grade">
+          <tr><td class="mono">14h00</td><td>Retomada dos dois blocos da manhã</td></tr>
+          <tr><td class="mono">14h10</td><td><em>Projeto 1</em> Medidas de neurônios isolados entre regiões: taxa de disparo global e instantânea, intervalo entre disparos e forma de onda</td></tr>
+          <tr><td class="mono">15h00</td><td><em>Projeto 2</em> Atividade de população do córtex visual alinhada à recompensa</td></tr>
+          <tr><td class="mono">16h00</td><td><em>Projeto 3</em> Mapa da atividade de população por região em resposta à posição do estímulo visual</td></tr>
+        </table>
+        <p class="nota">Os projetos são feitos em cadernos do Google Colab, com os dados do Allen Institute.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="informacoes">
+  <div class="wrap">
+    <p class="rotulo mono">Informações</p>
+    <h2>Quando e onde</h2>
+    <div class="info">
+      <dl>
+        <dt class="mono">Data</dt><dd>Sexta-feira, 18 de dezembro de 2026</dd>
+        <dt class="mono">Horário</dt><dd>Das 8h30 às 17h</dd>
+        <dt class="mono">Local</dt><dd>Sala Grad 02, Centro de Informática da UFPE (prédio vermelho), Recife</dd>
+        <dt class="mono">Público</dt><dd>Estudantes de graduação e de pós-graduação e pesquisadores</dd>
+        <dt class="mono">Vagas</dt><dd>20 presenciais e 10 online</dd>
+        <dt class="mono">Pré-requisitos</dt><dd>Python básico e estatística descritiva</dd>
+        <dt class="mono">Inscrição</dt><dd>Com seleção, pelo <a href="https://docs.google.com/forms/d/e/1FAIpQLSdG_UvTVzR3BB7X8y1z6qnZnUq_HTLkPeFt97e__t0_LV1BCw/viewform" target="_blank" rel="noopener">formulário de inscrição</a></dd>
+      </dl>
+      <div class="mapa">
+        <iframe src="https://maps.google.com/maps?q=Centro%20de%20Inform%C3%A1tica%20UFPE%2C%20Recife&amp;hl=pt-BR&amp;z=16&amp;output=embed" title="Mapa: Centro de Informática da UFPE" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="inscricao">
+  <div class="wrap">
+    <div class="chamada">
+      <div>
+        <h2>Inscrições com seleção</h2>
+        <p>São 20 vagas presenciais e 10 online. No formulário você indica a modalidade que prefere; as vagas online são limitadas, e a preferência é considerada na seleção, mas não garante a modalidade.</p>
+      </div>
+      <a class="botao" href="https://docs.google.com/forms/d/e/1FAIpQLSdG_UvTVzR3BB7X8y1z6qnZnUq_HTLkPeFt97e__t0_LV1BCw/viewform" target="_blank" rel="noopener">Abrir o formulário <span class="seta">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="material">
+  <div class="wrap">
+    <p class="rotulo mono">Divulgação</p>
+    <h2>Ajude a divulgar</h2>
+    <div class="material">
+      <a href="material/neurobucano-open-data-01-feed.png" download>
+        <div class="miniatura"><img src="material/miniaturas/feed.webp" alt="Cartaz para o feed" loading="lazy"></div>
+        <span>Cartaz para feed e WhatsApp<small>PNG, 1080 × 1350</small></span>
+      </a>
+      <a href="material/neurobucano-open-data-01-stories.png" download>
+        <div class="miniatura"><img src="material/miniaturas/stories.webp" alt="Cartaz para stories" loading="lazy"></div>
+        <span>Stories e status<small>PNG, 1080 × 1920</small></span>
+      </a>
+      <a href="material/neurobucano-open-data-01-a4.pdf" download>
+        <div class="miniatura"><img src="material/miniaturas/a4.webp" alt="Cartaz A4" loading="lazy"></div>
+        <span>Cartaz para mural<small>PDF vetorial, com QR code</small></span>
+      </a>
+      <a href="material/neurobucano-open-data-01-banner.png" download>
+        <div class="miniatura"><img src="material/miniaturas/banner.webp" alt="Banner" loading="lazy" style="object-position:left center"></div>
+        <span>Banner para e-mail<small>PNG, 1600 × 900</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="neurobucano">
+  <div class="wrap familia">
+    <div>
+      <p class="rotulo mono">A família Neurobucano</p>
+      <h2>Do seminário às oficinas</h2>
+      <p class="texto">O Neurobucano Open Data é a série de oficinas do Neurobucano, o Seminário de Neurociências em Pernambuco. O nome é fixo e cada edição tem um tema próprio. Esta é a primeira.</p>
+    </div>
+    <div class="edicoes">
+      <a href="../2026/index.html"><b>III Neurobucano</b><span class="mono">11.11.2026</span></a>
+      <a href="../2024/index.html"><b>II Neurobucano</b><span class="mono">13–14.11.2024</span></a>
+      <a href="../2018/index.html"><b>Neurobucano</b><span class="mono">06.09.2018</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="cidade" aria-hidden="true"><div class="wrap"><img src="img/skyline.svg" alt="" width="2752" height="623"></div></div>
+<footer class="rodape">
+  <div class="wrap">
+    <div class="realizacao mono">REALIZAÇÃO: LABORATÓRIO DE NEURORROBÓTICA (LNR-UFPE)</div>
+    <div class="logos">
+      <img class="ufpe" src="img/ufpe_sigla_branco.png" alt="UFPE">
+      <img src="img/ppgeb_branco_DERIVADO.png" alt="PPGEB, Programa de Pós-Graduação em Engenharia Biomédica da UFPE">
+      <img src="img/cin_horizontal_branco.png" alt="Centro de Informática da UFPE">
+      <img src="img/inct_neurocomp_branco_DERIVADO.png" alt="INCT NeuroComp">
+    </div>
+  </div>
+</footer>
+</body>
+</html>

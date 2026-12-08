@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neurobucano · Seminário de Neurociências em Pernambuco</title>
+<meta name="description" content="O Neurobucano reúne a comunidade científica de Pernambuco interessada em neurociências. Edições de 2018, 2024 e 2026 e as oficinas Neurobucano Open Data.">
+<meta name="theme-color" content="#491468">
+<link rel="icon" href="opendata/img/neurobucano_pata.png">
+<style>
+@font-face { font-family: Grotesk; src: url("opendata/fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: PlexMono; src: url("opendata/fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+:root { --papel: #f3f1f6; --tinta: #1f1430; --ciano-escuro: #0097a0; --ciano: #00ced5; --roxo: #491468; --lilas: #7a3fb0; --linha: #d9d2e3; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 18px/1.55 Grotesk, "Segoe UI", Arial, sans-serif; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+.mono { font-family: PlexMono, ui-monospace, Menlo, monospace; font-weight: 500; }
+.wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+
+.topo { padding: 56px 0 40px; display: flex; gap: 28px; align-items: center; }
+.topo img { height: 112px; width: auto; }
+.topo h1 { margin: 0; font-weight: 700; font-size: clamp(40px, 6vw, 72px); letter-spacing: 1px; line-height: 1; }
+.topo p { margin: 8px 0 0; font-size: clamp(14px, 1.8vw, 18px); letter-spacing: 3px; color: var(--ciano-escuro); text-transform: uppercase; }
+.intro { max-width: 46em; font-size: 20px; margin: 0 0 48px; }
+
+.rotulo { font-size: 14px; letter-spacing: 3px; color: var(--ciano-escuro); text-transform: uppercase; margin: 0 0 14px; }
+.destaque { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); background: #fff; border: 1px solid var(--linha);
+  border-radius: 18px; overflow: hidden; text-decoration: none; margin-bottom: 56px; transition: border-color .15s; }
+.destaque:hover { border-color: var(--ciano-escuro); }
+.destaque .arte { background: var(--papel); display: flex; align-items: center; padding: 18px 10px 18px 0; }
+.destaque .arte img { width: 100%; }
+.destaque .corpo { padding: 34px 36px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.destaque .selo { align-self: flex-start; background: var(--tinta); color: var(--papel); padding: 3px 9px; font-size: 14px; }
+.destaque h2 { margin: 6px 0 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.05; letter-spacing: -1px; }
+.destaque h2 span { color: var(--ciano-escuro); }
+.destaque p { margin: 0; }
+.destaque .dados { font-size: 15px; line-height: 1.7; color: #4a3f5c; }
+.destaque .ir { margin-top: 8px; align-self: flex-start; padding: 12px 22px; border-radius: 999px; background: var(--roxo); color: #fff; font-weight: 600; }
+
+.edicoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 72px; }
+.edicao { background: #fff; border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; text-decoration: none;
+  display: flex; flex-direction: column; transition: border-color .15s, transform .15s; }
+.edicao:hover { border-color: var(--ciano-escuro); transform: translateY(-2px); }
+.edicao img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--linha); }
+.edicao .corpo { padding: 18px 20px 22px; }
+.edicao .data { font-size: 14px; color: var(--lilas); }
+.edicao h3 { margin: 4px 0 6px; font-size: 22px; }
+.edicao p { margin: 0; font-size: 16px; color: #4a3f5c; line-height: 1.45; }
+
+.rodape { border-top: 1px solid var(--linha); padding: 26px 0 40px; font-size: 15px; color: #5a4f6c; display: flex; gap: 12px 32px; flex-wrap: wrap; justify-content: space-between; }
+
+@media (max-width: 860px) {
+  .destaque { grid-template-columns: 1fr; }
+  .destaque .arte { padding: 12px 0 0; }
+  .edicoes { grid-template-columns: 1fr; }
+  .topo { padding-top: 36px; }
+  .topo img { height: 76px; }
+}
+@media (max-width: 520px) {
+  .topo { gap: 14px; }
+  .topo img { height: 58px; }
+  .topo h1 { font-size: 34px; letter-spacing: .5px; }
+  .topo p { font-size: 11.5px; letter-spacing: 1.2px; }
+  .intro { font-size: 18px; }
+  .destaque .corpo { padding: 24px 22px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="topo">
+    <img src="opendata/img/neurobucano_pata.png" alt="">
+    <div>
+      <h1>NEUROBUCANO</h1>
+      <p class="mono">Seminário de Neurociências em Pernambuco</p>
+    </div>
+  </header>
+
+  <p class="intro">O Neurobucano é um evento que visa reunir a comunidade científica de Pernambuco interessada em neurociências, com o objetivo de promover a discussão e o intercâmbio de conhecimentos sobre os avanços e desafios nesta área do conhecimento.</p>
+
+  <p class="rotulo mono">Próxima atividade</p>
+  <a class="destaque" href="opendata/index.html">
+    <div class="arte"><img src="opendata/img/arte-c.webp" alt="Morfologias de neurônios, sonda Neuropixels e raster populacional, a arte do Neurobucano Open Data" width="1080" height="770"></div>
+    <div class="corpo">
+      <span class="selo mono">OPEN DATA · EDIÇÃO 01</span>
+      <h2><span>Análise</span> de dados neuronais públicos</h2>
+      <p>Oficina prática em Python com dados abertos da atividade de grandes populações de neurônios, registrada com Neuropixels.</p>
+      <div class="dados mono">18.12.2026 · 08:30–17:00<br>GRAD 2 · CIn UFPE<br>20 presenciais + 10 online</div>
+      <span class="ir">Programação e inscrição →</span>
+    </div>
+  </a>
+
+  <p class="rotulo mono">Edições do seminário</p>
+  <div class="edicoes">
+    <a class="edicao" href="2026/index.html">
+      <img src="img/edicao-2026.webp" alt="Site da edição de 2026" width="800" height="500" loading="lazy">
+      <div class="corpo">
+        <div class="data mono">11.11.2026 · NEUROBOTS, RECIFE</div>
+        <h3>III Neurobucano</h3>
+        <p>O cérebro como rede, e as redes que conectam a neurociência à sociedade.</p>
+      </div>
+    </a>
+    <a class="edicao" href="2024/index.html">
+      <img src="img/edicao-2024.webp" alt="Site da edição de 2024" width="800" height="500" loading="lazy">
+      <div class="corpo">
+        <div class="data mono">13–14.11.2024 · UFPE E REAL HOSPITAL PORTUGUÊS</div>
+        <h3>II Neurobucano</h3>
+        <p>Mecanismos neurais da codificação de valência e recompensa.</p>
+      </div>
+    </a>
+    <a class="edicao" href="2018/index.html">
+      <img src="img/edicao-2018.webp" alt="Site da edição de 2018" width="800" height="500" loading="lazy">
+      <div class="corpo">
+        <div class="data mono">06.09.2018 · CCEN, UFPE</div>
+        <h3>Neurobucano</h3>
+        <p>O primeiro encontro, para discutir os caminhos da pesquisa em neurociências na região.</p>
+      </div>
+    </a>
+  </div>
+
+  <footer class="rodape">
+    <span>Contato: <a href="mailto:neurobucano@gmail.com">neurobucano@gmail.com</a></span>
+    <span class="mono" style="font-size:13px">Os sites das edições são cópias de arquivo dos originais no Wix.</span>
+  </footer>
+</main>
+</body>
+</html>

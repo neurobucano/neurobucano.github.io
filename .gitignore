@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+captura/cache/
+captura/verificacao/
+captura/raw/**/*.png
+captura/raw/**/*.res.json
+captura/raw/meta.json
