@@ -3,7 +3,7 @@
 Site estático do Neurobucano, Seminário de Neurociências em Pernambuco: uma página inicial, as cópias de
 arquivo dos sites das três edições (que viviam no Wix) e a página do **Neurobucano Open Data, Edição 01**.
 
-Montado pela Addie em 2026-12-08, a pedido do Johseph. Nada aqui depende do Wix: todo recurso (imagem,
+Montado pela Addie na noite de 7 para 8/12/2026, a pedido do Johseph. Nada aqui depende do Wix: todo recurso (imagem,
 fonte, CSS) está em `site/`.
 
 ## O que tem em `site/`

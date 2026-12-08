@@ -1,4 +1,4 @@
-# Como as páginas do Wix foram capturadas (2026-12-08)
+# Como as páginas do Wix foram capturadas (2026-12-07, à noite, horário de Recife)
 
 O Wix não exporta sites: o suporte deles diz que o site "must run on Wix's servers". A cópia foi feita
 pelo navegador, salvando o DOM depois que o JavaScript do Wix terminou de montar cada página.
@@ -33,7 +33,7 @@ Para cada página, em duas passadas:
 ## Depois da captura
 
 `localizar.py` transforma o HTML capturado em páginas autocontidas (ver a docstring dele). A verificação
-feita em 2026-12-08:
+feita na mesma noite:
 
 - abrir cada cópia com o Wix **bloqueado** no navegador (`*wixstatic.com*`, `*parastorage.com*`,
   `*wix.com*`, `*wixsite.com*`): nenhuma imagem quebrada nas 20 páginas;

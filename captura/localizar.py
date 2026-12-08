@@ -424,7 +424,7 @@ def process(key):
         mj = soup.new_tag("script"); mj.string = MENU26_JS; head.append(mj)
     elif key.replace("/", "/m/", 1) in MOBILE_PAGES:
         sc = soup.new_tag("script"); sc.string = REDIRECT["desktop"] % page; head.insert(0, sc)
-    head.insert(0, Comment(f" Copia estatica de {url}, capturada do Wix em 2026-12-08 "))
+    head.insert(0, Comment(f" Copia estatica de {url}, capturada do Wix em 2026-12-07, horario de Recife "))
 
     out = os.path.join(OUT, key + ".html")
     os.makedirs(os.path.dirname(out), exist_ok=True)

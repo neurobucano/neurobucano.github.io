@@ -1,4 +1,4 @@
-# Pendências (2026-12-08)
+# Pendências (madrugada de 2026-12-08)
 
 ## Para publicar
 
@@ -24,7 +24,7 @@
    ("O primeiro encontro, para discutir os caminhos da pesquisa em neurociências na região") é paráfrase
    do objetivo declarado no site de 2018.
 8. **Página do Open Data:** a programação hora a hora, o público e a regra das vagas online vêm do
-   formulário de inscrição (lido em 2026-12-08); o texto "Sobre" junta o e-mail enviado às pós-graduações
+   formulário de inscrição (lido na madrugada de 2026-12-08); o texto "Sobre" junta o e-mail enviado às pós-graduações
    com o público do formulário. A programação mudou de redação em relação à mensagem de WhatsApp aprovada
    (que usa tópicos curtos): aqui vale a grade do formulário.
 
