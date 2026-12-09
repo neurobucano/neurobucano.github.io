@@ -48,9 +48,10 @@ do mesmo código das peças de divulgação: `fonte/scripts/arte_site.py` no vau
 
 ## Como publicar
 
-**GitHub Pages (recomendado).** Num repositório da organização `neurobucano` no GitHub, o workflow
-`.github/workflows/pages.yml` publica a pasta `site/` a cada push na `main`. Em Settings → Pages, a
-origem é "GitHub Actions". Para um domínio próprio, preencher "Custom domain" e criar no DNS os quatro
+**Publicado em https://neurobucano.github.io** desde 2026-12-08 (horário de Recife), pelo repositório
+`neurobucano/neurobucano.github.io`. O workflow `.github/workflows/pages.yml` publica a pasta `site/` a
+cada push na `main`, em um ou dois minutos. Em Settings → Pages, a origem é "GitHub Actions"; o ambiente
+`github-pages` aceita deploy só da `main`. Para um domínio próprio, preencher "Custom domain" e criar no DNS os quatro
 registros A (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) e o CNAME
 `www` apontando para `<organização>.github.io`.
 

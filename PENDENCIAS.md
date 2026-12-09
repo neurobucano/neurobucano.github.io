@@ -2,12 +2,9 @@
 
 ## Para publicar
 
-1. **Acesso à organização `neurobucano` no GitHub.** Ela já existe (criada em 2022, com os repositórios
-   `allen-icvb`, `icvb` e `lawcn2023`, todos sem Pages). Falta o Nivaldo convidar `JohsephSouza` como
-   Owner, ou criar o repositório e dar Admin nele.
-2. **Nome do repositório.** `neurobucano.github.io` publica o site na raiz de `https://neurobucano.github.io`;
-   qualquer outro nome publica em `https://neurobucano.github.io/<nome>/`. Os links são relativos e
-   funcionam nos dois casos.
+1. ~~Acesso à organização `neurobucano` no GitHub~~: o Nivaldo pôs o Johseph como Owner em 2026-12-08.
+2. ~~Repositório~~: `neurobucano/neurobucano.github.io`, público, publicado em https://neurobucano.github.io
+   com atualização automática a cada push na `main`.
 3. **Domínio.** `neurobucano.com.br` estava livre no Registro.br em 2026-12-07 (R$ 40 por 1 ano, R$ 76 por
    2). O Johseph vai registrar. O apontamento está no `README.md`.
 4. **Imagem de prévia nos links (`og:image`).** Precisa de endereço absoluto, então só entra quando o
