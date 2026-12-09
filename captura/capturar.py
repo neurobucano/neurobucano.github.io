@@ -8,6 +8,7 @@ carregamento, rolagem até o fim, as fontes do documento carregadas (`document.f
 tiver o widget FAQ, as respostas já em Ricos.
 
 Uso: .venv/bin/python captura/capturar.py [--celular] [chave ...]   (padrão: as páginas de 2026)
+     .venv/bin/python captura/capturar.py --powr                        (os três formulários POWR)
 Saída: captura/raw/<chave>.html (celular: captura/raw/m/<chave>.html) e .res.json (não versionado)
 
 O widget de programação de 2026 calcula margens por JavaScript conforme a largura da tela: por isso 2026
@@ -27,6 +28,30 @@ PAGINAS = {
     "2026/index": f"{W}/2026",
     "2026/blank": f"{W}/2026/blank",
 }
+
+
+# Formulários POWR (plugin do Wix, num iframe de powr.io). O conteúdo do iframe é salvo à parte e vira uma
+# página local, igual na aparência e sem envio (localizar.py bloqueia o envio com um aviso).
+POWR = {
+    "2018/inscricoes": f"{W}/neurobucano1/inscricoes",
+    "2018/posteres": f"{W}/neurobucano1/posteres",
+    "2024/posteres": f"{W}/neurobucano/posteres",
+}
+POWR_BASE = "https://www.powr.io/plugins/form-builder/"
+
+
+def capturar_powr(page, url, out):
+    page.goto(url, wait_until="load", timeout=120000)
+    page.wait_for_timeout(7000)
+    fr = [f for f in page.frames if "powr.io" in f.url]
+    if not fr:
+        raise RuntimeError(f"sem iframe POWR em {url}")
+    fr[0].wait_for_load_state("load")
+    page.wait_for_timeout(2000)
+    html = fr[0].content()
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out + ".html", "w", encoding="utf-8").write(html)
+    return len(html)
 
 
 def capturar(page, url, out):
@@ -55,7 +80,8 @@ def capturar(page, url, out):
 
 def main():
     celular = "--celular" in sys.argv
-    chaves = [a for a in sys.argv[1:] if a != "--celular"] or list(PAGINAS)
+    powr = "--powr" in sys.argv
+    chaves = [a for a in sys.argv[1:] if not a.startswith("--")] or list(POWR if powr else PAGINAS)
     exe = os.path.expanduser("~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome")
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=exe if os.path.exists(exe) else None, args=["--no-sandbox"])
@@ -66,6 +92,9 @@ def main():
             ctx = b.new_context(viewport={"width": 1366, "height": 900}, screen={"width": 1366, "height": 900})
         for k in chaves:
             page = ctx.new_page()
+            if powr:
+                n = capturar_powr(page, POWR[k], os.path.join(ROOT, "raw", "powr", k))
+                print(f"{k} (formulário POWR): {n // 1024} KB"); page.close(); continue
             destino = os.path.join(ROOT, "raw", "m", k) if celular else os.path.join(ROOT, "raw", k)
             n, fontes = capturar(page, PAGINAS[k], destino)
             print(f"{k}: {n // 1024} KB; fontes carregadas: {', '.join(fontes)}")

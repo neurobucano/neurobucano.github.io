@@ -13,7 +13,8 @@ fonte, CSS) está em `site/`.
 | `index.html` | Página inicial: o Open Data em destaque e as três edições. Escrita à mão |
 | `opendata/` | Página do Neurobucano Open Data, Edição 01. Escrita à mão, com a arte e as peças do vault `lnr-data-course` |
 | `2018/`, `2024/`, `2026/` | Cópias de arquivo dos sites do Wix, uma pasta por edição, com todas as páginas |
-| `2018/m/`, `2024/m/` | Versões de celular de 2018 e 2024 (no Wix eram um layout separado). O celular é levado para elas sozinho |
+| `2018/m/`, `2024/m/`, `2026/m/` | Versões de celular (em 2018 e 2024 o Wix servia um layout separado; em 2026 o widget de programação muda as margens no celular). O celular é levado para elas sozinho |
+| `<edição>/powr-*.html` | Os formulários POWR, como páginas locais que não enviam |
 | `assets/` | Imagens, fontes e CSS das cópias do Wix |
 | `img/` | Miniaturas das edições, usadas na página inicial |
 
@@ -30,8 +31,8 @@ Todos os links são relativos: o site funciona na raiz de um domínio ou numa su
 ### O que mudou em relação ao Wix
 
 - Sem o JavaScript do Wix e sem a faixa de anúncio do plano gratuito.
-- Os formulários de inscrição de 2018 e de pôsteres de 2018 e 2024 (plugin POWR) não funcionam fora do
-  Wix. No lugar deles há um aviso de formulário encerrado. Essas páginas já estavam fora do menu.
+- Os formulários de inscrição de 2018 e de pôsteres de 2018 e 2024 (plugin POWR) aparecem iguais, mas não
+  enviam: o botão mostra "Inscrições encerradas". Essas páginas já estavam fora do menu.
 - Os mapas do Wix viraram um mapa simples do Google com o endereço escrito na própria página.
 - Os menus ☰ do celular foram refeitos com algumas linhas de JavaScript, abrindo os mesmos links.
 - Os links internos que no Wix rolavam até uma seção por JavaScript agora são âncoras comuns.
@@ -45,6 +46,12 @@ bash ferramentas/montar.sh ~/vaults/lnr-data-course/outputs/curso-dados-allen/di
 Sem o argumento, refaz só as edições e mantém a arte e as peças do Open Data como estão. Detalhes da
 captura e da verificação em [`captura/CAPTURA.md`](captura/CAPTURA.md). A arte da página do Open Data sai
 do mesmo código das peças de divulgação: `fonte/scripts/arte_site.py` no vault `lnr-data-course`.
+
+## Semelhança com o Wix
+
+Medida página a página em `comparacao/` (ver o `README.md` de lá): mesma altura, mesmo texto e mesmas
+imagens nas 22 páginas, com diferença de pixels abaixo de 0,3% na maioria. A única diferença deliberada é
+o mapa da home de 2026.
 
 ## Como publicar
 

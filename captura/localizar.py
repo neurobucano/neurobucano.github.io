@@ -89,6 +89,22 @@ a[href*="wixharmony.com"], a[href*="wix.com/lp"], a[href*="wix.com/lpviral"] { d
 
 session_downloads = {}
 
+# Os formulários POWR puxam CSS de fontes do Wix com milhares de @font-face (2,5 MB, ~13 mil arquivos de
+# fonte). Ao processar essas páginas, só ficam as famílias que o formulário usa de fato (medido no
+# navegador em 2026-12-08: fontes carregadas e font-family calculado dos elementos com texto).
+FONTES_POWR = {"gordita", "gordita bold", "helvetica-w01-light", "helvetica-w01-bold", "open sans", "roboto"}
+FILTRO_FONTES = None
+
+
+def filtra_font_face(text):
+    if not FILTRO_FONTES or text.count("@font-face") < 40:
+        return text
+    def manter(m):
+        fam = re.search(r"font-family\s*:\s*([^;}]+)", m.group(0), re.I)
+        nome = fam.group(1).strip().strip("'\"").lower() if fam else ""
+        return m.group(0) if nome in FILTRO_FONTES else ""
+    return re.sub(r"@font-face\s*\{[^}]*\}", manter, text)
+
 
 def fname_for(url, ctype=None):
     h = hashlib.sha1(url.encode()).hexdigest()[:12]
@@ -147,7 +163,7 @@ def localize(url, css_depth=0):
     if name.endswith(".css") or "text/css" in (ctype or ""):
         if not name.endswith(".css"):
             name += ".css"
-        text = data.decode("utf-8", "replace")
+        text = filtra_font_face(data.decode("utf-8", "replace"))
         text = rewrite_css(text, base=url, prefix="", depth=css_depth + 1)
         data = text.encode()
     os.makedirs(ASSETS, exist_ok=True)
@@ -165,7 +181,7 @@ def rewrite_css(text, base, prefix, depth=0):
         raw = m.group(2)
         if raw.startswith("data:") or raw.startswith("#"):
             return m.group(0)
-        u = norm(raw, base)
+        u = norm(re.sub(r"\\(.)", r"\1", raw), base)   # escapes de CSS: url(open\ sans.woff2)
         if not u.startswith("http") or depth > 3:
             return m.group(0)
         n = localize(u, depth)
@@ -219,7 +235,23 @@ def anchors_for(edition):
     return _ANCHORS[edition]
 
 
+# Formulários POWR capturados por capturar.py --powr: viram páginas locais <edição>/powr-<página>.html,
+# iguais na aparência e sem envio. O iframe da página (desktop e celular) passa a apontar para elas.
+POWR_BASE = "https://www.powr.io/plugins/form-builder/"
+POWR_PAGES = {"2018/powr-inscricoes": "2018/inscricoes", "2018/powr-posteres": "2018/posteres",
+              "2024/powr-posteres": "2024/posteres"}
+for _k in POWR_PAGES:
+    PAGES[_k] = POWR_BASE
+POWR_JS = """document.addEventListener('submit',function(e){e.preventDefault();e.stopPropagation();
+alert('Inscrições encerradas. Esta é uma cópia de arquivo do formulário, que não envia dados.');},true);
+document.addEventListener('click',function(e){var b=e.target.closest('button,[type=submit],[role=button]');
+if(b&&/inscri|enviar|submit|confirm/i.test(b.textContent||b.value||'')){e.preventDefault();e.stopPropagation();
+alert('Inscrições encerradas. Esta é uma cópia de arquivo do formulário, que não envia dados.');}},true);"""
+
+
 def raw_path(key):
+    if key in POWR_PAGES:
+        return os.path.join(RAW, "powr", POWR_PAGES[key] + ".html")
     if key in MOBILE_PAGES:
         e, _, p = key.split("/")
         return os.path.join(RAW, "m", e, p + ".html")
@@ -272,7 +304,10 @@ REDIRECT = {
 
 
 def process(key):
+    global FILTRO_FONTES
+    FILTRO_FONTES = FONTES_POWR if key in POWR_PAGES else None
     url = PAGES[key]
+    base = POWR_BASE if key in POWR_PAGES else url
     raw = open(raw_path(key), encoding="utf-8").read()
     soup = BeautifulSoup(raw, "lxml")
     prefix = "../" * key.count("/") + "assets/"
@@ -306,7 +341,22 @@ def process(key):
     # formulários POWR
     for f in soup.find_all("iframe"):
         if "powr.io" in (f.get("src") or ""):
-            f.replace_with(BeautifulSoup(AVISO_FORM, "lxml").div)
+            ed, pg = key.replace("/m/", "/").split("/")
+            local = f"{ed}/powr-{pg}"
+            if local in POWR_PAGES and os.path.exists(raw_path(local)):
+                f["src"] = ("../" if "/m/" in key else "") + f"powr-{pg}.html"
+            else:
+                f.replace_with(BeautifulSoup(AVISO_FORM, "lxml").div)
+    if key in POWR_PAGES:
+        for m in soup.find_all("meta", attrs={"property": re.compile("^og:")}):
+            m.decompose()
+        bj = soup.new_tag("script"); bj.string = POWR_JS; soup.head.append(bj)
+        # o reCAPTCHA invisível do formulário não tem função numa cópia que não envia
+        for f in soup.find_all("iframe"):
+            if "recaptcha" in (f.get("src") or "") or "recaptcha" in (f.get("title") or "").lower():
+                f.decompose()
+        for d in soup.select(".grecaptcha-badge, [class*=grecaptcha]"):
+            d.decompose()
     # mapas
     maps = list(MAPS.get(key.replace("/m/", "/"), []))
     map_slots = []
@@ -347,40 +397,40 @@ def process(key):
     for tag in soup.find_all(True):
         for attr in ("src", "poster", "data-src"):
             v = tag.get(attr)
-            if v and tag.name != "iframe" and is_asset(norm(v)):
-                want.add(norm(v))
+            if v and tag.name != "iframe" and is_asset(norm(v, base)):
+                want.add(norm(v, base))
         if tag.get("srcset"):
             for u, _ in split_srcset(tag["srcset"]):
-                if is_asset(norm(u)):
-                    want.add(norm(u))
-        if tag.name == "link" and tag.get("href") and is_asset(norm(tag["href"])):
-            want.add(norm(tag["href"]))
+                if is_asset(norm(u, base)):
+                    want.add(norm(u, base))
+        if tag.name == "link" and tag.get("href") and is_asset(norm(tag["href"], base)):
+            want.add(norm(tag["href"], base))
         for attr in ("href", "xlink:href"):
-            if tag.name in ("image", "use") and tag.get(attr) and is_asset(norm(tag[attr])):
-                want.add(norm(tag[attr]))
+            if tag.name in ("image", "use") and tag.get(attr) and is_asset(norm(tag[attr], base)):
+                want.add(norm(tag[attr], base))
     prefetch(want)
 
     # reescrita
     for tag in soup.find_all(True):
         for attr in ("src", "poster", "data-src"):
             v = tag.get(attr)
-            if v and tag.name != "iframe" and is_asset(norm(v)):
-                n = localize(norm(v))
+            if v and tag.name != "iframe" and is_asset(norm(v, base)):
+                n = localize(norm(v, base))
                 if n:
                     tag[attr] = prefix + n
         if tag.get("srcset"):
             cands = []
             for u, d in split_srcset(tag["srcset"]):
-                n = localize(norm(u)) if is_asset(norm(u)) else None
+                n = localize(norm(u, base)) if is_asset(norm(u, base)) else None
                 cands.append(((prefix + n) if n else u) + ((" " + d) if d else ""))
             tag["srcset"] = ", ".join(cands)
-        if tag.name == "link" and tag.get("href") and is_asset(norm(tag["href"])):
-            n = localize(norm(tag["href"]))
+        if tag.name == "link" and tag.get("href") and is_asset(norm(tag["href"], base)):
+            n = localize(norm(tag["href"], base))
             if n:
                 tag["href"] = prefix + n
         for attr in ("href", "xlink:href"):
-            if tag.name in ("image", "use") and tag.get(attr) and is_asset(norm(tag[attr])):
-                n = localize(norm(tag[attr]))
+            if tag.name in ("image", "use") and tag.get(attr) and is_asset(norm(tag[attr], base)):
+                n = localize(norm(tag[attr], base))
                 if n:
                     tag[attr] = prefix + n
         st = tag.get("style")
