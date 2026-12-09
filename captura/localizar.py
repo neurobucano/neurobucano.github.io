@@ -49,8 +49,10 @@ PAGES = {
     "2026/index": f"{W}/2026",
     "2026/blank": f"{W}/2026/blank",
 }
-# Versões de celular (o Wix clássico serve um layout móvel separado, de 320 px). 2026 é responsivo.
-for _k in [k for k in PAGES if k.split("/")[0] in ("2018", "2024")]:
+# Versões de celular. O Wix clássico (2018, 2024) serve um layout móvel separado, de 320 px. 2026 é
+# responsivo, mas o widget de programação calcula margens por JavaScript conforme a largura: capturado à
+# parte no celular (captura/capturar.py --celular).
+for _k in [k for k in PAGES if k.split("/")[0] in ("2018", "2024", "2026")]:
     _e, _p = _k.split("/")
     PAGES[f"{_e}/m/{_p}"] = PAGES[_k]
 MOBILE_PAGES = {k for k in PAGES if "/m/" in k}
@@ -332,7 +334,7 @@ def process(key):
         print(f"  AVISO {key}: {len(map_slots)} mapas na página, {len(maps)} endereços", file=sys.stderr)
 
     # âncoras de 2026
-    if key == "2026/index":
+    if key in ("2026/index", "2026/m/index"):
         for sec in soup.find_all("section"):
             txt = sec.get_text(" ", strip=True)
             for anchor, word in (("programacao", "Programação"), ("inscricoes", "Inscrições")):
@@ -417,14 +419,17 @@ def process(key):
     page = key.split("/")[-1]
     if key in MOBILE_PAGES:
         sc = soup.new_tag("script"); sc.string = REDIRECT["mobile"] % page; head.insert(0, sc)
-        mc = soup.new_tag("style"); mc.string = MENU_CSS; head.append(mc)
-        mj = soup.new_tag("script"); mj.string = MENU_JS; head.append(mj)
-    elif key.startswith("2026/"):
-        mc = soup.new_tag("style"); mc.string = MENU26_CSS; head.append(mc)
-        mj = soup.new_tag("script"); mj.string = MENU26_JS; head.append(mj)
     elif key.replace("/", "/m/", 1) in MOBILE_PAGES:
         sc = soup.new_tag("script"); sc.string = REDIRECT["desktop"] % page; head.insert(0, sc)
-    head.insert(0, Comment(f" Copia estatica de {url}, capturada do Wix em 2026-12-07, horario de Recife "))
+    # menu ☰: 2026 é Wix Harmony (painel montado por JS); 2018 e 2024 têm o TINY_MENU clássico
+    if key.startswith("2026/"):
+        mc = soup.new_tag("style"); mc.string = MENU26_CSS; head.append(mc)
+        mj = soup.new_tag("script"); mj.string = MENU26_JS; head.append(mj)
+    elif key in MOBILE_PAGES:
+        mc = soup.new_tag("style"); mc.string = MENU_CSS; head.append(mc)
+        mj = soup.new_tag("script"); mj.string = MENU_JS; head.append(mj)
+    data = "2026-12-08" if key.startswith("2026/") else "2026-12-07"
+    head.insert(0, Comment(f" Copia estatica de {url}, capturada do Wix em {data}, horario de Recife "))
 
     out = os.path.join(OUT, key + ".html")
     os.makedirs(os.path.dirname(out), exist_ok=True)

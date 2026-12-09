@@ -16,7 +16,16 @@ Lidas nos menus e nos sitemaps (`/sitemap.xml` de cada site):
 Ficaram de fora as páginas `portfolio` de 2026: são texto de exemplo do template do Wix ("Título do
 projeto…"), sem conteúdo do evento.
 
-## Procedimento (navegador da Addie, Chromium via CDP)
+## 2026, recapturado em 2026-12-08 com `capturar.py`
+
+A comparação com o Wix ao vivo (`../comparacao/`) mostrou que a primeira captura de 2026 saiu cedo demais:
+o widget de programação (Wix FAQ) ainda mostrava o texto puro provisório, sem negrito e sem quebras de
+linha, e a página de palestrantes ficou com a fonte reserva no lugar da do tema. As duas páginas de 2026
+foram recapturadas com `capturar.py` (Playwright), que só salva depois de as fontes carregarem e de o
+widget trocar para o texto formatado, nas versões de desktop e de celular (no celular o widget calcula
+margens próprias). 2018 e 2024 continuam com a primeira captura, que a comparação confirmou fiel.
+
+## Procedimento da primeira captura (navegador da Addie, Chromium via CDP)
 
 Para cada página, em duas passadas:
 

@@ -30,7 +30,10 @@
 9. **As cópias reproduzem os erros dos originais**, de propósito: em 2018, os cartões de Alfonso Renart e
    João Bessa trocam as filiações (ver a ficha `edicoes/2018/README.md` do vault `neurobucano`), o rodapé
    diz "© 2023 por A Rede" e há ícones de redes sociais do próprio Wix. Corrigir seria editar o arquivo.
-10. **A página Palestrantes de 2026 continua `blank.html`**, nome que ela tinha no Wix. Renomear para
+10. **Semelhança com o Wix medida** em 2026-12-08 (`comparacao/README.md`): fora o mapa de 2026 e os
+    formulários POWR trocados pelo aviso, as páginas batem em altura, texto e imagens, com no máximo 0,3%
+    de pixels diferentes.
+11. **A página Palestrantes de 2026 continua `blank.html`**, nome que ela tinha no Wix. Renomear para
     `palestrantes.html` é uma linha em `captura/localizar.py`, se quiserem.
-11. **Os sites do Wix continuam no ar.** Depois de publicar, vale decidir se eles ganham um aviso com o
+12. **Os sites do Wix continuam no ar.** Depois de publicar, vale decidir se eles ganham um aviso com o
     endereço novo. O plano gratuito do Wix não faz redirecionamento.
